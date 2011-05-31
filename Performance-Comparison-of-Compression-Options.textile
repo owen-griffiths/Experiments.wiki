@@ -1,0 +1,27 @@
+I work on a product that returns XML responses from a self hosted WCF service.  These responses can be quite large, so compressing responses is valuable functionality to us.
+
+The .Net framework contains classes for this purpose in the System.IO.Compression namespace, specifically DeflateStream and GZipStream.  I compressed a set of 200 XML files, drawn from our test output.  The total size of uncompressed input was 11 [MB].
+
+The performance of in built .Net classes is listed below.  Ratio is compressed size divided by input size, thus lower is better.  Compression ratio was negligibly different between Deflate and GZip, with deflate faster.
+
+|_. Method |_. Ratio |_. Time [ms] |
+|<. Deflate |<.	30% |<. 545 |
+|<. GZip |<. 30% |<. 634 |
+
+Another option is to use the Ionic.Zip library, see "DotNetZip at Codeplex":http://dotnetzip.codeplex.com.  An advantage of this library is control over compression levels.  Looking at the performance of Ionic Deflate and GZip we get the following.  
+
+|_. |_. Deflater |_. |_. GZip |_. |
+|_. Level |_. Ratio |_. Time [ms] |_. Ratio |_. Time [ms] |
+|<.1 |<. 25% |<. 336 |<. 25% |<. 362|
+|<.2 |<. 24% |<. 339 |<. 24% |<. 386|
+|<.3 |<. 24% |<. 397 |<. 24% |<. 441|
+|<.4 |<. 24% |<. 362 |<. 24% |<. 409|
+|<.5 |<. 20% |<. 553 |<. 20% |<. 609|
+|<.6 |<. 20% |<. 716 |<. 20% |<. 775|
+|<.7 |<. 20% |<. 837 |<. 20% |<. 883|
+|<.8 |<. 20% |<. 1,673 |<. 20% |<. 1710|
+|<.9 |<. 20% |<. 1,757 |<. 20% |<. 1806|
+	
+Level 6 is the default, but takes significantly longer for a fairly small improvement over level 1.  Interestingly, levels 1 through 4 are all faster and give better compression than the built in .Net classes.  Also, Deflate tends to be marginally faster, and produce marginally smaller output for any given level.
+
+We decided to change to Ionic.Zip, with the default gzip encoding, to get the maximum compression benfit.
