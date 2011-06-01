@@ -1,9 +1,10 @@
 We frequently look up data in tables with a range of sizes, and the performance of this lookup can be critical to our overall system performance.  I wanted to time various methods of looking up data, specifically:
-* Array Index   Each table entry is identified by the row number.  Thus, the lookup becomes a simple array index.  I would consider this the fastest possible way to perform a look up, so forms a benchmark for other comparisons.
-* Hashing – Integer Key   Each table entry is identified by a unique integer, which we use as the key in a hash map.  This is less restrictive that the above scheme, as the integer keys need not be contiguous for efficient use.  This is a perfect hash function – see http://en.wikipedia.org/wiki/Perfect_hash_function.  It also takes 0 time to hash the key (as the key is directly used as the hash value).
-* Hashing – String Key   Similarly, each table entry is identified by a unique string, which we use as the key in a hash map.  Even though the strings are unique, we cannot guarantee the string hashes will be, so this is no longer perfect hashing.
+* Array Index.  Each table entry is identified by the row number.  Thus, the lookup becomes a simple array index.  I would consider this the fastest possible way to perform a look up, so forms a benchmark for other comparisons.
+* Hashing – Integer Key.  Each table entry is identified by a unique integer, which we use as the key in a hash map.  This is less restrictive that the above scheme, as the integer keys need not be contiguous for efficient use.  This is a perfect hash function – see http://en.wikipedia.org/wiki/Perfect_hash_function.  It also takes 0 time to hash the key (as the key is directly used as the hash value).
+* Hashing – String Key.  Similarly, each table entry is identified by a unique string, which we use as the key in a hash map.  Even though the strings are unique, we cannot guarantee the string hashes will be, so this is no longer perfect hashing.
 * Binary Search – Integer Key
 * Binary Search – String Key
+
 I used 2 input sets, to evaluate the impact of table size.  One data set has 5,345 entries, the other 375,186 entries.  The lookups a series of lookups were performed, in a randomized order.  The average lookup times were:
 
 |_. Method |_. Average Lookup Time (Small Set) [ns] |_. Average Lookup time (Large Set) [ns] |
