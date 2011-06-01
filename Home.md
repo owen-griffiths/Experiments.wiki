@@ -5,3 +5,5 @@ I use this page to log various investigations / discoveries I think may be inter
 [[Performance Comparison of Compression Options]]
 
 [[Rosetta Code]]
+
+[[Table Lookup - Relative Performance]]
