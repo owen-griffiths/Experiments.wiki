@@ -7,3 +7,5 @@ I use this page to log various investigations / discoveries I think may be inter
 [[Rosetta Code]]
 
 [[Table Lookup - Relative Performance]]
+
+[[Facebook Hacker Puzzles]]
