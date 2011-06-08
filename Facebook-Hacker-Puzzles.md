@@ -26,6 +26,7 @@ However, this brute force search rapidly becomes infeasible.  However, we will b
 
 We could implement the prefix lookup as a binary chop on the dictionary.  However, even with this culling, a lot of candidates are generated.  Thus, even Log(N) lookup is slow.  Instead, I represent the dictionary as a tree.  Each arc represents a letter, and each node represents the letter sequence consisting of the arcs from the root.  Sequences that are valid words are marked, thus, as we traverse the tree we know in constant time whether we have reached a valid word.
 
+![Dictionary Tree](https://github.com/owen-griffiths/Experiments/raw/master/Breathalyzer/Figure2%20-%20WordTree.gif)
 
 Figure 2 : Tree storing cap, cat, cape and cut
 
