@@ -8,7 +8,7 @@ The problem involves calculating the longest distance between 200 positions (Bom
 
 My solution breaks the cube into lines at each (X, Y).  Each bomb is projected onto this line in a constant time operation, i.e. a range of Z values with the current best known radius is identified.  These need not be rechecked.  This step is the most time-consuming part of the search, and has 200 million steps, which is feasabily on modern hardware (the run times on my test set were around 20 seconds to find the best answer).
 
-The gaps are then checked for distance to bomb.  All gaps are guarenteed to be further away than the previous solution, which means this part of the algorithm cannot run very often (typically <= 100 radius improvements are made).
+The gaps are then checked for* *  distance to bomb.  All gaps are guarenteed to be further away than the previous solution, which means this part of the algorithm cannot run very often (typically <= 100 radius improvements are made).
 
 ---
 
@@ -33,9 +33,10 @@ Figure 2 : Tree storing cap, cat, cape and cut
 As we search, we have a set of states in a priority queue.  As each is popped, it is extended (by performing the allowed edits) into a set of child states.  Each of these is then added to the queue.
 
 A state consists of : 
-	* done : the amount of the input we have consumed
-	* nd : the node we have reached in the tree
-	* dist : how many edits we have performed so far.  This how the priority queue is sorted.
+
+* done : the amount of the input we have consumed
+* nd : the node we have reached in the tree
+* dist : how many edits we have performed so far.  This how the priority queue is sorted.
 
 Our three modifications are then represented by generating children states:
 Insertion : Move to each child node on the tree, without consuming any more input.  This effectively inserts the letters for the arcs to children into the input word.
@@ -43,12 +44,18 @@ Deletion : Consume another input letter, but remain on the same node in the tree
 Replacement : Consume another input letter, but move to children nodes through arcs != the next letter.  This replaces the input letter with the arc letter.
 
 For example, say we are matching the input "can" (which is not in our example dictionary).  We pop of a state (nd = "c", done = 1, dist = 0).  When processed this yields the children:
-(No Edit) : 	(nd = "ca", done = 2, dist = 0)
+(No Edit)  
+* (nd = "ca", done = 2, dist = 0)  
 
-(Insertion) : 	(nd = "ca", done = 1, dist = 1)
-				(nd = "cu", done = 1, dist = 1)
-(Deletion) : 	(nd = "c", done = 2, dist = 1)
-(Replacement) : (nd = "cu", done = 2, dist = 1)
+(Insertion)  
+* (nd = "ca", done = 1, dist = 1)  
+* (nd = "cu", done = 1, dist = 1)  
+
+(Deletion)  
+* (nd = "c", done = 2, dist = 1)  
+
+(Replacement)  
+* (nd = "cu", done = 2, dist = 1)  
 
 There can only ever be 1 child state via the "No Edit" move, which will have the same cost as the parent.
 
