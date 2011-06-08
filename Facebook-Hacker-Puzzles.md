@@ -45,17 +45,17 @@ Replacement : Consume another input letter, but move to children nodes through a
 
 For example, say we are matching the input "can" (which is not in our example dictionary).  We pop of a state (nd = "c", done = 1, dist = 0).  When processed this yields the children:  
 
-(No Edit)  
+No Edit  
 * (nd = "ca", done = 2, dist = 0)  
 
-(Insertion)  
+Insertion  
 * (nd = "ca", done = 1, dist = 1)  
 * (nd = "cu", done = 1, dist = 1)  
 
-(Deletion)  
+Deletion  
 * (nd = "c", done = 2, dist = 1)  
 
-(Replacement)  
+Replacement  
 * (nd = "cu", done = 2, dist = 1)  
 
 There can only ever be 1 child state via the "No Edit" move, which will have the same cost as the parent.
