@@ -22,9 +22,9 @@ At it's heart, this is a simple job.  Basically, for each letter in an input wor
 
 Figure 1 : Brute Force Search
 
-However, this brute force search rapidly becomes infeasible.  However, we will be spending lots of time traversing branches of the search space that can never yield any answers.  The capitalized start of each word is common to all nodes in the tree rooted at that node.  If there are no words in the dictionary that start with a given prefix (ZB for example), that whole tree is wasted effort.
+However, this brute force search rapidly becomes infeasible.  We will be spending lots of time traversing branches of the search space that can never yield any answers.  The capitalized start of each word is common to all nodes in the tree rooted at that node.  If there are no words in the dictionary that start with a given prefix (ZB for example), that whole tree is wasted effort.
 
-We could implement the prefix lookup as a binary chop on the dictionary.  However, even with this culling, a lot of candidates are generated.  Thus, even Log(N) lookup is slow.  Instead, I represent the dictionary as a tree.  Each arc represents a letter, and each node represents the letter sequence consisting of the arcs from the root.  Sequences that are valid words are marked, thus, as we traverse the tree we know in constant time whether we have reached a valid word.
+We could implement the prefix lookup as a binary chop on the dictionary.  Still a lot of candidates are generated, and even Log(N) lookup is slow.  Instead, I represent the dictionary as a tree.  Each arc represents a letter, and each node represents the letter sequence consisting of the arcs from the root.  Sequences that are valid words are marked, thus, as we traverse the tree we know in constant time whether we have reached a valid word.
 
 ![Dictionary Tree](https://github.com/owen-griffiths/Experiments/raw/master/Breathalyzer/Figure2%20-%20WordTree.gif)
 
