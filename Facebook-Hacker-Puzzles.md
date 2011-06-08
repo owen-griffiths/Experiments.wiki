@@ -18,6 +18,7 @@ My Solution: https://github.com/owen-griffiths/Experiments/tree/master/Breathaly
 
 At it's heart, this is a simple job.  Basically, for each letter in an input word, try making the allowed changes (inserting, deleting and replacing a letter).  This gives you a new candidate word, which we can check for in our dictionary.  If it is not in the dictionary, we can recursively try our moves on each letter in this candidate.  This allows us to enumerate all possible words with 1 change, then 2 changes and so on.  Here is a diagram showing the an abbreviated search in tree form.  The starting input is "csn".
 
+![Tree repesenting part of brute force search](https://github.com/owen-griffiths/Experiments/blob/master/Breathalyzer/Figure1%20-%20BruteForce.gif)
 
 Figure 1 : Brute Force Search
 
