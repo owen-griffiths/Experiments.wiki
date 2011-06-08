@@ -33,9 +33,9 @@ Figure 2 : Tree storing cap, cat, cape and cut
 As we search, we have a set of states in a priority queue.  As each is popped, it is extended (by performing the allowed edits) into a set of child states.  Each of these is then added to the queue.
 
 A state consists of : 
-	done : the amount of the input we have consumed
-	nd : the node we have reached in the tree
-	dist : how many edits we have performed so far.  This how the priority queue is sorted.
+	* done : the amount of the input we have consumed
+	* nd : the node we have reached in the tree
+	* dist : how many edits we have performed so far.  This how the priority queue is sorted.
 
 Our three modifications are then represented by generating children states:
 Insertion : Move to each child node on the tree, without consuming any more input.  This effectively inserts the letters for the arcs to children into the input word.
