@@ -43,7 +43,8 @@ Insertion : Move to each child node on the tree, without consuming any more inpu
 Deletion : Consume another input letter, but remain on the same node in the tree.  This deletes the next letter in the input word.
 Replacement : Consume another input letter, but move to children nodes through arcs != the next letter.  This replaces the input letter with the arc letter.
 
-For example, say we are matching the input "can" (which is not in our example dictionary).  We pop of a state (nd = "c", done = 1, dist = 0).  When processed this yields the children:
+For example, say we are matching the input "can" (which is not in our example dictionary).  We pop of a state (nd = "c", done = 1, dist = 0).  When processed this yields the children:  
+
 (No Edit)  
 * (nd = "ca", done = 2, dist = 0)  
 
