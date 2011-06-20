@@ -17,8 +17,13 @@ My solution is a depth first search with a priority queue, thus once I have popp
 
 As it is, this is a brute force search, that quickly becomes infeasable.  I have 2 optimizations to limit the amount of searching.
 
-**** Cost Penalty  
+**Cost Penalty**  
+For any incomplete path, we have a set of places we have yet to visit.  My states tracks the total probability of this set in the m_probLeft field on State.  We don't know the order we will visit them in yet, so we don't know the \( l_i \) for the above equation.  However, we know the path length to subsequent places with be >= our current path length.  Thus, we can calculate a lower bound with:  
+Cost so far + (Remaining Probabilty * Current Path Length).
 
-** Path Domination **
+This is an implementation of an [A* algorithm](http://en.wikipedia.org/wiki/A*_search_algorithm).  Many sub-optimal states are deferred in the queue, so they are not popped off before the final answer.
 
-**Some both**
+
+**Path Domination**  
+Each path popped off the queue has a set of locations already visited. as well as the destination of the path.  The set of descendant states reached will be the same for all path with these 2 properties in common (i.e. for 2 paths A - B - C - D and A - C - B - D, each will reach the same set of child paths.
+If we have already popped off a path with the same terminus, and visiting all the same locations, we will never be able to find a better 
