@@ -1,4 +1,3 @@
-# Multi-Threaded Performance of .Net Garbage Collector
 Some work I was doing recently involved processing a 400 MB zip containing around 50,000 XML files.  Each file needed to be parsed into an in memory model.  As the contents of each file are independent, this seemed like an excellent opportunity to use .Net parallel tasks functionality to speed the process up.  The implementation was trivial - merely replacing a foreach with a Parallel.ForEach call.  The performance results we not fantastic, however.  
 
 |_. Sequential	|_. Parallel |
