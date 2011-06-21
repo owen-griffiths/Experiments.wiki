@@ -16,7 +16,8 @@ Read 2,047,826 [KB] from 5,000 entries.  Mem = 2,241,212[KB] (2644, 740, 26)
 
 The 3 numbers in () are the collection counts for the 3 generations .Net uses.  The first number is the young generation, so is the highest.  The right number is the oldest generation, so the collection count is smallest, but these collections are the most expensive.  
 Ahh, that many garbage collections could well be slowing things down, especially as other cores cannot proceed while garbage collection is running.  There are several performance counters in the “.Net CLR Memory” category, one of which is “% Time in GC”.  I plotted the CPU usage and % GC Time for a run.  (NB I scaled the CPU usage by a factor of 10.  We can, and want, CPU usage to be over 100%).  The Green line is CPU usage, which is disappointingly low.  It struggles to get over 200% (i.e. utilize 2 cores out of 8).  Alternatively, the red line is garbage collector overhead.  This hovers around 50%, which is way higher than we’d like.
- 
+
+!https://github.com/owen-griffiths/Experiments/raw/master/Img/Default%20GC.png(Default GC Performance Counter Graph)! 
 
 .Net’s garbage collector comes in different flavours, optimized for different scenarios.  I have been running a console application, on a Windows 7 client install.  By default, the Garbage collector runs in interactive mode, which tries to make each individual collection pause as short as possible.  There is another collection mode, which is optimized for maximum throughput for multi-core server applications.  This can be enabled by adding the gcServer tag in your app.config file (see http://msdn.microsoft.com/en-us/library/ms229357.aspx).  With this settings, my results were:
 
@@ -32,6 +33,7 @@ Read 709,474 [KB] from 3,000 entries.  Mem = 953,935[KB] (23, 14, 10)
 Read 1,845,136 [KB] from 4,000 entries.  Mem = 2,627,609[KB] (40, 21, 13)  
 Read 2,047,826 [KB] from 5,000 entries.  Mem = 2,971,120[KB] (45, 24, 13)  
 
+!https://github.com/owen-griffiths/Experiments/raw/master/Img/Server%20GC.png(Server GC Performance Counter Graph)!
  
 (Recall that the green CPU line is scales by 10, thus a value around 50 indicate 500% CPU usage)
 
