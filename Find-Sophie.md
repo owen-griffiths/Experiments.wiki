@@ -27,7 +27,7 @@ This is an implementation of an [A* algorithm](http://en.wikipedia.org/wiki/A*_s
 **Path Domination**  
 Each path popped off the queue has a set of locations already visited, as well as the destination of the path.  The set of descendant states reached will be the same for all path with these 2 properties in common (i.e. for 2 paths A - B - C - D and A - C - B - D, each will reach the same set of child paths.
 If we have already popped off a path with the same terminus, and visiting all the same locations, we will never be able to find a better solution, and the new state can be abondoned.  This prevents generation of a whole tree of states, rooted in the dominated state.  
-This also works together with the above penalty function.  Consider these 2 paths:
+This also works together with the above penalty function.  Consider these 2 paths:  
 \( Path_a \) = A - B - C - D (Cost 12 Length 21 Prob Left 0.3)  
 \( Path_b \) = A - C - D (Cost 10 Length 20 Prob Left 0.5)  
 \( PenaltyCost_a \) = 12 + 21 * 0.3 = 19  
