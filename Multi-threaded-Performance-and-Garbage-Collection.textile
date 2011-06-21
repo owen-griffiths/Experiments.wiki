@@ -7,6 +7,8 @@ Some work I was doing recently involved processing a 400 MB zip containing aroun
 
 Adding the Parallel.ForEach wasn’t as effective as I’d hoped.  The sequential version saturated  1 core the whole time, so is definitely not I/O bound.  Running on a 4 Core I7 (8 cores with hyper-threading) should have allowed substantial speed ups.  
 I am always concerned what the garbage collector is doing to my execution, so I output the garbage collection counts at intermediate stages of the processing:  
+
+
 Read 244,600 [KB] from 1,000 entries.  Mem = 515,075[KB] (546, 153, 11)  
 Read 408,851 [KB] from 2,000 entries.  Mem = 416,721[KB] (746, 199, 12)  
 Read 709,474 [KB] from 3,000 entries.  Mem = 701,970[KB] (1008, 263, 15)  
