@@ -1,0 +1,38 @@
+# Multi-Threaded Performance of .Net Garbage Collector
+Some work I was doing recently involved processing a 400 MB zip containing around 50,000 XML files.  Each file needed to be parsed into an in memory model.  As the contents of each file are independent, this seemed like an excellent opportunity to use .Net parallel tasks functionality to speed the process up.  The implementation was trivial - merely replacing a foreach with a Parallel.ForEach call.  The performance results we not fantastic, however.  
+
+|_. Sequential	|_. Parallel |
+|<. Run Time |<. 8:19 |<. 4:16 |
+
+
+Adding the Parallel.ForEach wasn’t as effective as I’d hoped.  The sequential version saturated  1 core the whole time, so is definitely not I/O bound.  Running on a 4 Core I7 (8 cores with hyper-threading) should have allowed substantial speed ups.  
+I am always concerned what the garbage collector is doing to my execution, so I output the garbage collection counts at intermediate stages of the processing:  
+Read 244,600 [KB] from 1,000 entries.  Mem = 515,075[KB] (546, 153, 11)  
+Read 408,851 [KB] from 2,000 entries.  Mem = 416,721[KB] (746, 199, 12)  
+Read 709,474 [KB] from 3,000 entries.  Mem = 701,970[KB] (1008, 263, 15)  
+Read 1,845,136 [KB] from 4,000 entries.  Mem = 2,371,483[KB] (2134, 600, 24)  
+Read 2,047,826 [KB] from 5,000 entries.  Mem = 2,241,212[KB] (2644, 740, 26)    
+
+The 3 numbers in () are the collection counts for the 3 generations .Net uses.  The first number is the young generation, so is the highest.  The right number is the oldest generation, so the collection count is smallest, but these collections are the most expensive.  
+Ahh, that many garbage collections could well be slowing things down, especially as other cores cannot proceed while garbage collection is running.  There are several performance counters in the “.Net CLR Memory” category, one of which is “% Time in GC”.  I plotted the CPU usage and % GC Time for a run.  (NB I scaled the CPU usage by a factor of 10.  We can, and want, CPU usage to be over 100%).  The Green line is CPU usage, which is disappointingly low.  It struggles to get over 200% (i.e. utilize 2 cores out of 8).  Alternatively, the red line is garbage collector overhead.  This hovers around 50%, which is way higher than we’d like.
+ 
+
+.Net’s garbage collector comes in different flavours, optimized for different scenarios.  I have been running a console application, on a Windows 7 client install.  By default, the Garbage collector runs in interactive mode, which tries to make each individual collection pause as short as possible.  There is another collection mode, which is optimized for maximum throughput for multi-core server applications.  This can be enabled by adding the gcServer tag in your app.config file (see http://msdn.microsoft.com/en-us/library/ms229357.aspx).  With this settings, my results were:
+
+
+|_. Sequential |_. Parallel |_. Reduction |
+|<. Run Time (Default GC) |<. 8:19 |<. 4:16 |<. 49% |
+|<. Run Time (Server GC) |<. 7:41 |<. 2:23 |<. 69% |
+
+
+Read 244,600 [KB] from 1,000 entries.  Mem = 448,967[KB] (15, 10, 7)  
+Read 408,851 [KB] from 2,000 entries.  Mem = 469,524[KB] (19, 11, 8)  
+Read 709,474 [KB] from 3,000 entries.  Mem = 953,935[KB] (23, 14, 10)  
+Read 1,845,136 [KB] from 4,000 entries.  Mem = 2,627,609[KB] (40, 21, 13)  
+Read 2,047,826 [KB] from 5,000 entries.  Mem = 2,971,120[KB] (45, 24, 13)  
+
+ 
+(Recall that the green CPU line is scales by 10, thus a value around 50 indicate 500% CPU usage)
+Elapsed execution time is slightly reduced, even with only a single thread.  The big win, however, comes from better utilizing parallel cores during the run.  The number of collections has been much reduced.  Memory usage is generally higher, though, which is a common trade-off for increased speed.   
+Looking at the collection count output, we see Interactive GC had performed 26 Gen 2, and a whopping 2,644 Gen 0 collections in processing the first 5,000 input files.  Server GC, however, only required 13 Gen 2 and 45 Gen 0 collections.  
+If you are trying to write code to utilize modern, multi-core systems, you will have to consider what garbage collection mode .Net is choosing, and whether this is the best option for your application.
