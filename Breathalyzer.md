@@ -25,6 +25,7 @@ A state consists of :
 * dist : how many edits we have performed so far.  This how the priority queue is sorted.
 
 Our three modifications are then represented by generating children states:  
+
 * Insertion : Move to each child node on the tree, without consuming any more input.  This effectively inserts the letters for the arcs to children into the input word.  
 * Deletion : Consume another input letter, but remain on the same node in the tree.  This deletes the next letter in the input word.  
 * Replacement : Consume another input letter, but move to children nodes through arcs != the next letter.  This replaces the input letter with the arc letter.  
