@@ -37,4 +37,4 @@ This also works together with the above penalty function.  Consider these 2 path
 * \( PenaltyCost_b \) = 10 + 20 * 0.5 = 20  
 
 
-With the penalty applied, \( Path_a \) will be popped off the first, and \( Path_b \) can be ignored when it is popped.
+With the penalty applied, \( Path_a \) will be popped off first, and \( Path_b \) can be ignored when it is popped.
