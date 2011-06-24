@@ -2,6 +2,18 @@ We have several command line programs that process large Zip files.  These are g
 
 What we need is to have 2 separate threads: 1 unzipping and another processing.  However, this means we need to manage separate pieces of memory for the different threads, and synchronize between them.  I have created a helper class to do this - see ...
 
+The MultiThreadBufferedReader class inherits from Stream, which has many methods that need to be overridden.  Most are not relevant to a one-pass forward read only solution like unzipping.  The real work for this class is contained in 2 methods:
+
+* Read
+This is the public method used by the consuming code.  It takes a full buffer that ReadSource below has placed in m_usedBuffers.  This call blocks until ReadSource has made another buffer available.  It returns the data in this buffer, then when it has all been read, returns the buffer to m_emptyBuffers and takes another.
+
+* ReadSource
+This is a private method, which is run in its own thread.  It acquires an empty buffer (blocking if needed until the consuming code has finished with a buffer).  Then, it just reads the source to fill the buffer up as much as possible, and sends it to m_usedBuffers
+
+
+Implementing this code with just basic threading constructs (Mutexes) would be quite tricky considering all the possible race conditions and potential deadlocks.  However, using .Net 4.0's new BlockingCollection takes away a lot of this complexity.  The BlockingCollection methods are thread safe, and the GetConsumingEnumerable method returns an enumerator which will automatically block while the collection is empty.  
+
+
 This project includes a simple parsing class, which processes a zipped XML document to collect statistical data.  It takes 2 command line arguments : a bzipped XML file, and a boolean controlling whether to enable multi-threaded loading.  The results for parsing a 160 [MB] zip were:
 
 |_.Threading |_. Elapsed [s] |_. CPU [s] |
