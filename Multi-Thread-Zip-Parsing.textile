@@ -1,0 +1,11 @@
+We have several command line programs that process large Zip files.  These are generally unable to utilize multiple CPUs, although the unzipping and processing of data is independant.  .Net has a BufferedStream class, which wraps a stream and perform the IO block by block, but this does not help parallize our processing.  It just means the unzipping and processing take sequential turns with larger granularity.
+
+What we need is to have 2 separate threads: 1 unzipping and another processing.  However, this means we need to manage separate pieces of memory for the different threads, and synchronize between them.  I have created a helper class to do this - see ...
+
+This project includes a simple parsing class, which processes a zipped XML document to collect statistical data.  It takes 2 command line arguments : a bzipped XML file, and a boolean controlling whether to enable multi-threaded loading.  The results for parsing a 160 [MB] zip were:
+
+|_.Threading |_. Elapsed [s] |_. CPU [s] |
+| Single | 220 | 218 |
+| Multi | 128 | 221 |
+
+This shows a good speed up, though obviously the effectiveness will depend on the balance between unzipping and parsing.  If the parsing takes much longer than unzipping, there are probably ways of further parallizing that side which can use extra cores.
