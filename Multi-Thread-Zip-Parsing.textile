@@ -1,6 +1,6 @@
-We have several command line programs that process large Zip files.  These are generally unable to utilize multiple CPUs, although the unzipping and processing of data is independant.  .Net has a BufferedStream class, which wraps a stream and perform the IO block by block, but this does not help parallize our processing.  It just means the unzipping and processing take sequential turns with larger granularity.
+We have several command line programs that process large Zip files.  These are generally unable to utilize multiple CPUs, although the unzipping and processing of data is independent.  .Net has a BufferedStream class, which wraps a stream and perform the IO block by block, but this does not help parallize our processing.  It just means the unzipping and processing take sequential turns with larger granularity.
 
-What we need is to have 2 separate threads: 1 unzipping and another processing.  However, this means we need to manage separate pieces of memory for the different threads, and synchronize between them.  I have created a helper class to do this - see ...
+What we need is to have 2 separate threads: 1 unzipping and another processing.  However, this means we need to manage separate pieces of memory for the different threads, and synchronize between them.  I have created a helper class to do this - see "MtUnzip C# Code":https://github.com/owen-griffiths/Experiments/tree/master/MtUnzip
 
 The MultiThreadBufferedReader class inherits from Stream, which has many methods that need to be overridden.  Most are not relevant to a one-pass forward read only solution like unzipping.  The real work for this class is contained in 2 methods:
 
