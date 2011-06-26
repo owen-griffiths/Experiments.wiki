@@ -6,6 +6,8 @@ I use this page to log various investigations / discoveries I think may be inter
 
 [[Multi threaded Performance and Garbage Collection]]
 
+[[Multi Thread Zip Parsing]]
+
 [[Rosetta Code]]
 
 [[Table Lookup - Relative Performance]]
