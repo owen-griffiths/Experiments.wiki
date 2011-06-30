@@ -6,6 +6,8 @@ I use this page to log various investigations and coding I do that may be intere
 
 [[Facebook Hacker Puzzles]]
 
+[[12 Balls]]
+
 # Code Samples
 
 [[Multi Thread Zip Parsing]]
