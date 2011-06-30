@@ -2,15 +2,21 @@ Welcome to the Experiments wiki!
 
 I use this page to log various investigations and coding I do that may be interesting.
 
+# Puzzles 
+
 [[Facebook Hacker Puzzles]]
 
-[[Performance Comparison of Compression Options]]
-
-[[Multi threaded Performance and Garbage Collection]]
+# Code Samples
 
 [[Multi Thread Zip Parsing]]
 
 [[Rosetta Code]]
+
+# Tips
+
+[[Performance Comparison of Compression Options]]
+
+[[Multi threaded Performance and Garbage Collection]]
 
 [[Table Lookup - Relative Performance]]
 
