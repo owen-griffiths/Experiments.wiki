@@ -14,6 +14,7 @@ We get 3 weighs, each of which has 3 possible outcomes (Lighter, heavier, same).
 Instead we put 4 balls on each side.  This divides the possibilities perfectly into 3 groups of 8.  The next weigh must divide each of these into 3, 3 and 2 possibilities, then the final weigh down to 1.
 
 The main tricks are:
+
 * If the first 8 are equal, we keep one of them as a reference
 * If the first 8 mismatch, we use one of the 4 unweighed balls as the reference
 * If we narrow the possible odd balls to 2 : 1 which might heavy, 1 which might be light, we can resolve with a single weigh, but we do not weigh them against each other (we weigh either against a reference ball)
