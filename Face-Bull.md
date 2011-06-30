@@ -15,3 +15,7 @@ We can do a brute force of all combinations of machines, and check the connectiv
 * Using a breath first search to only enumerate combinations with cost <= optimal (still lots!)
 * Using a cost penalty to defer more sub-optimal states
 * Using a quick check to cull useless sub-trees
+
+# Cost Penalty
+
+# Culling
