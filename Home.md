@@ -1,6 +1,6 @@
 Welcome to the Experiments wiki!
 
-I use this page to log various investigations / discoveries I think may be interesting.
+I use this page to log various investigations and coding I do that may be interesting.
 
 [[Facebook Hacker Puzzles]]
 
