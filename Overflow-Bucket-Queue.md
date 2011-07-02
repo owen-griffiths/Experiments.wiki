@@ -6,7 +6,7 @@ We have traditionally improved the running time by implementing the queue as an 
 
 Here is a diagrammatic representation of a queue, in both the heap and array of linked listed representations.  Both queues contain the items 3, 5a, 5b, 7 and 8.
 
-** Insert Bucket Queue vs Heap Image **
+![Heap vs Bucket Queue](https://github.com/owen-griffiths/Experiments/raw/master/Img/HeapVBucket.png)
 
 Bucket Queue is simple to implement, and performs well.  However, it adds the restriction that we must know a priori what maximum cost will be used.  We also must allocate an array with number of elements >= this maximum cost.  This requirement is a problem for a more general algorithm that may be calculating a walk of a few hundred metres, or possibly a cross country drive of 1000’s of kilometres.
 
@@ -16,11 +16,11 @@ To deal with this, I have modified Bucket Queue to add an overflow list.  Any it
 
 Let’s see this in action.  Here is the queue with 5 buckets, again with items 3, 5a, 5b, 7 and 8.  There is no order for items in the Overflow list.  This doesn’t matter, as we always scan the entire list whenever we read from it.
 
-** Insert image : Bucket Queue with Overflow
+![Initial Bucket](https://github.com/owen-griffiths/Experiments/raw/master/Img/InitialBucket.png)
 
 After a deleteMin, the green coloured item 3 will be removed.  All buckets are then empty.  If another deleteMin occurs, the queue will be transformed into the following.  The 5b item will then be removed.
 
-** Insert image : Bucket Queue after Overflow taken
+![Bucket after Overflow Processed](https://github.com/owen-griffiths/Experiments/raw/master/Img/BucketAfterOverflow.png)
 
 Effectively, our buckets become a cache of the most frequently accessed costs in the queue.  If we choose a bucket count much greater than the average arc length, we get relatively few items going through the overflow queue (< 1% in our testing).  NB, this implementation relies on items being added into the queue at costs >= the most recently removed item, which is always the case for a Dikstra search.
 
