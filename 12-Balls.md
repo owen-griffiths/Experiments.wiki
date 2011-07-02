@@ -1,11 +1,13 @@
-# Premise
+# 12 Balls
+
+## Premise
 
 * You have twelve (12) balls and a set of balance scales.
 * One (1) of the balls is a different weight to the other eleven (11) balls.
 * You are allowed to use the balance scales three (3) times.
 * You need to determine which ball is the “odd one out” and whether it is heavier or lighter than the other balls.
 
-# Solution
+## Solution
 
 Below is a diagram showing the decision tree to go through.  Where multiple branches are just variations on the same pattern, only 1 instance has been expanded.
 
