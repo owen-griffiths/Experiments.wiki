@@ -20,18 +20,18 @@ We maintain a priority queue of states.  Each state contains:
 * AvailableMachines : set of machines which are still available to be added
 * Connectivity : the connectivity matrix using AddedMachines (initially identity matrix)
 * Cost : total cost of machines added
-* Consumed : set of Compounds consumed by at least 1 machine in AddedMachine s
-* Produced : set of Compounds produced by at least 1 machine in the set
+* Consumed : set of Compounds consumed by at least 1 machine in AddedMachines
+* Produced : set of Compounds produced by at least 1 machine in AddedMachines
 * Penalty : minimum cost of machines which must be added to get a fully connected set (see below).
 
-Each state that is popped fall into 3 cases:
+Each state dequeued falls into 3 cases:
 * Fully connected - the best solution
-* Not fully connected and available machines is empty set - throw it away
+* Not fully connected and available machines is empty set - ignore
 * Not fully connected with non-empty available machines
 
-The last type of state (by far the majority) can be extended into 2 child states, which are in turn enqueued.  The next candidate machine is taken from the available set.  One child includes the candidate machine, the other skips it.  In both cases, the available machines is the parents available machines minus the candidate machine.
+The last type of state (by far the majority) can be extended into 2 child states, which are in turn enqueued.  The next candidate machine is taken from the available set.  One child includes the candidate machine, the other skips it.  In both cases, the child's AvailableMachines is the parent's AvailableMachines minus the candidate machine.
 
-This is a brute force of all combinations of machines, which will have running time \( 2^{MachineCount} \).  This quickly becomes infeasible (for example, one of the test problems has 260 machines in it).  My solution limits the search by:
+This is a brute force of all combinations of machines, which will have running time \( 2^{MachineCount} \).  A brute force search quickly becomes infeasible (for example, one of the test problems has 260 machines in it).  My solution limits the search by:
 
 * Using a breath first search to only enumerate combinations with cost <= optimal (still lots!)
 * Using a cost penalty to defer processing sub-optimal states
@@ -40,13 +40,13 @@ This is a brute force of all combinations of machines, which will have running t
 
 
 **Cost Penalty**
-For the graph to be fully connected, then all compounds must have both a machine which consumes it, and a machine which produces it.  Each state that is pushed onto the queue represents a unique set of machines.  The state also maintains a flag for each compound to determine if this set of machines produces it.  Each compound also tracks the cheapest machine that can produce it.  Summing these minimums for each compound not yet produced gives a lower bound on the extra cost to produce a full solution.  
+For the graph to be fully connected, then all compounds must have both a machine which consumes it, and a machine which produces it.  The state maintains a flag for each compound to determine if this set of machines produces it.  Each compound also tracks the cheapest machine that can produce it.  Summing these minimums for each compound not yet produced gives a lower bound on the extra cost to produce a solution.  
 
 The same can be done for compounds not yet consumed by the set.  The overall penalty is then the maximum of these 2 
-numbers.
+penalties.
 
 **Avoiding Redundant Machines**
-Each state tracks the connectivity matrix for the machines that have already been included.  If the candidate machine's Input and Output are already connected (by some set of existing machines), there is no benefit in adding it.  Thus, only 1 child state is produced.
+Each state tracks the connectivity matrix for the machines that have already been included.  If the candidate machine's Input and Output are already connected (by some set of existing AddedMachines), there is no benefit in adding it.  Thus, only 1 child state is produced.
 
 **Culling**
 When a child is produced that skips the candidate machine, this may be the root of a tree that contains no solutions (i.e. the candidate machine is essential to produce a fully connected graph).  If we can detect this, we can cull whole sub-trees.
