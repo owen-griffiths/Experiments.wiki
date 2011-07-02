@@ -12,16 +12,42 @@ These chemical compounds are similar, any one compound can be used in a chemical
 
 The problem is to find the cheapest set of machines that produces a fully connected graph of all compounds (i.e. if we do a [Floyd Warshall](http://en.wikipedia.org/wiki/Floyd%E2%80%93Warshall_algorithm), all elements in the matrix should be < infinity.
 
-We can do a brute force of all combinations of machines, and check the connectivity.  However, this will have running time n!, which rapidly gets out of hand.  My solution limits the search by:
+**General search progression**
+We maintain a priority queue of states.  Each state contains:
+* AddedMachines : set of machines already added (initially empty)
+* AvailableMachines : set of machines which are still available to be added
+* Connectivity : the connectivity matrix using AddedMachines (initially identity matrix)
+* Cost : total cost of machines added
+* Consumed : set of Compounds consumed by at least 1 machine in AddedMachine s
+* Produced : set of Compounds produced by at least 1 machine in the set
+* Penalty : minimum cost of machines which must be added to get a fully connected set (see below).
+
+Each state that is popped fall into 3 cases:
+* Fully connected - the best solution
+* Not fully connected and available machines is empty set - throw it away
+* Not fully connected with non-empty available machines
+
+The last type of state (by far the majority) can be extended into 2 child states, which are in turn enqueued.  The next candidate machine is taken from the available set.  One child includes the candidate machine, the other skips it.  In both cases, the available machines is the parents available machines minus the candidate machine.
+
+This is a brute force of all combinations of machines, which will have running time \( 2^{MachineCount} \).  This quickly becomes infeasible (for example, one of the test problems has 260 machines in it).  My solution limits the search by:
 
 * Using a breath first search to only enumerate combinations with cost <= optimal (still lots!)
+* Using a cost penalty to defer processing sub-optimal states
 * Avoiding adding redundant machines
-* Using a cost penalty to defer more sub-optimal states
 * Using a quick check to cull useless sub-trees
 
-**Cost Penalty**
-For the graph to be fully connected, then all compounds must have both a machine which consumes it, and a machine which produces it.  Each state that is pushed onto the queue represents a unqiue set of machines.  The state also maintains a flag for each compound to determine if this set of machines produces it.  Each compound also tracks the cheapest machine that can produce it.  Summing these minimums for each compound not yet produced gives a lower bound on the extra cost to produce a full solution.  
 
-The same can be done for compounds not yet consumed by the set.  The overall penalty is then the maximum of these 2 numbers.
+**Cost Penalty**
+For the graph to be fully connected, then all compounds must have both a machine which consumes it, and a machine which produces it.  Each state that is pushed onto the queue represents a unique set of machines.  The state also maintains a flag for each compound to determine if this set of machines produces it.  Each compound also tracks the cheapest machine that can produce it.  Summing these minimums for each compound not yet produced gives a lower bound on the extra cost to produce a full solution.  
+
+The same can be done for compounds not yet consumed by the set.  The overall penalty is then the maximum of these 2 
+numbers.
+
+**Avoiding Redundant Machines**
+Each state tracks the connectivity matrix for the machines that have already been included.  If the candidate machine's Input and Output are already connected (by some set of existing machines), there is no benefit in adding it.  Thus, only 1 child state is produced.
 
 **Culling**
+When a child is produced that skips the candidate machine, this may be the root of a tree that contains no solutions (i.e. the candidate machine is essential to produce a fully connected graph).  If we can detect this, we can cull whole sub-trees.
+
+The sub tree root at a state will contain combinations of machines in the union of AddedMachines and AvailableMachines.
+My solution uses a conservative check, which detects if the candidate machine is sole member of this union which produces any given compound, and similarly for consuming.  If so, there is no need to generate the child which skips it.  This check is conservative, but testing indicates the extra saved reductions from a more thorough check are more than made up for by the expense of checking more thoroughly.
