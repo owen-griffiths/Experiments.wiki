@@ -25,6 +25,7 @@ We maintain a priority queue of states.  Each state contains:
 * Penalty : minimum cost of machines which must be added to get a fully connected set (see below).
 
 Each state dequeued falls into 3 cases:
+
 * Fully connected - the best solution
 * Not fully connected and available machines is empty set - ignore
 * Not fully connected with non-empty available machines
