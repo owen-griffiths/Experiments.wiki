@@ -10,6 +10,8 @@ I use this page to log various investigations and coding I do that may be intere
 
 # Code Samples
 
+[[WpfTextView]]
+
 [[Multi Thread Zip Parsing]]
 
 [[Rosetta Code]]
