@@ -22,3 +22,14 @@ TODO : Insert image with multiple tabs, Find open and line numbers
 
 
 All long running actions are asynchronous.  On opening a large file, you will see the first portion immediately, then the file will continue loading the the background.  The status bar at the bottom shows how many lines have been loaded so far.
+
+## Features
+
+### Dynamic Recompression
+As a file is loaded, it is divided into chunks.  Each of these chunks is recompressed to reduce memory use.  Only sections currently displayed / searched are extracted.
+
+
+The compressed sections are stored in a Pool in memory.  The usage of this pool is shown in the status bar, with a bar and text.  To prevent disk thrashing, the size of this pool is limited.  The "MaxMemoryMb" setting in WpfTextView.exe.config controls the maximum size of the in memory pool.  All loaded files share this common pool.  If the pool is full, background loading is paused until more space becomes available when a file is closed.
+
+
+Typical compression ratios for text are around 80% (see [Compression Statistics](https://github.com/owen-griffiths/Experiments/wiki/Performance-Comparison-of-Compression-Options), so the pool can typically store files around 5X its size.  
