@@ -2,7 +2,7 @@
 This is a tool I wrote for viewing the contents of large ZIP files.  I mostly use Notepad++, which has a huge amount of functionality.  However, viewing the contents of a zip requires extracting it to a temporary location.  Also, it doesn't handle loading files in Gigabyte size range.  There are of course other text editors which do handle large files, but I haven't found any that load .Zip or BZ2 files directly.
 
 
-The code is available at [Text View Source](https://github.com/owen-griffiths/Experiments/tree/master/TextView).  A zip containing the latest build is [Latest Build](https://github.com/owen-griffiths/Experiments/blob/master/TextView/Built/WpfTextView.zip?raw=true).  There is no installer - just extract anywhere and run WpfTextView.exe.
+The code is available at [Text View Source](https://github.com/owen-griffiths/Experiments/tree/master/TextView).  A zip containing the latest build is [Latest Build](https://github.com/owen-griffiths/Experiments/blob/master/TextView/Built/WpfTextView.zip?raw=true).  There is no installer - just extract anywhere and run WpfTextView.exe.  The system must have the .Net 4.0 framework installed.
 
 
 ##Basic Use
