@@ -33,3 +33,11 @@ The compressed sections are stored in a Pool in memory.  The usage of this pool 
 
 
 Typical compression ratios for text are around 80% (see [Compression Statistics](https://github.com/owen-griffiths/Experiments/wiki/Performance-Comparison-of-Compression-Options), so the pool can typically store files around 5X its size.  
+
+### Multi-core usage
+.Net 4.0 Parellel tasks are used extensively to maximum performance on multi core systems.  Specifically, the recompression of chunks during loading is done in parallel.  Also, searching is done in parallel on a chunk basis.  NB Find results are synchonized and still appear in order.
+
+
+### Weak Reference Cache
+When a chunk is accessed (e.g. when a portion is displayed on screen), it must be extracted.  We cannot know how long we need this chunk for, but it is extremely likely multiple accesses will be made.  Rather than implementing some kind of MRU cache, WpfTextView keeps a WeakReference to the extracted contents.  This leverages the garbage collector's memory management algorithms, which are far more sophisticated than anything I could reasonably implement.
+
