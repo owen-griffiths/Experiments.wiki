@@ -39,7 +39,7 @@ Typical compression ratios for text are around 80% (see [Compression Statistics]
 
 
 ### Weak Reference Cache
-When a chunk is accessed (e.g. when a portion is displayed on screen), it must be extracted.  We cannot know how long we need this chunk for, but it is extremely likely multiple accesses will be made.  Rather than implementing some kind of MRU cache, WpfTextView keeps a WeakReference to the extracted contents.  This leverages the garbage collector's memory management algorithms, which are far more sophisticated than anything I could reasonably implement.
+When a chunk is accessed (e.g. when a portion is displayed on screen), it must be extracted.  We cannot know how long we need this chunk for, but it is extremely likely multiple accesses will be made.  Rather than implementing my own MRU cache, WpfTextView keeps a WeakReference to the extracted contents.  This leverages the garbage collector's memory management algorithms, which are far more sophisticated than anything I could reasonably implement.
 
 
 ### Responsiveness
