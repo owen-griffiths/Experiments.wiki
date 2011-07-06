@@ -32,7 +32,7 @@ As a file is loaded, it is divided into chunks.  Each of these chunks is recompr
 The compressed sections are stored in a Pool in memory.  The usage of this pool is shown in the status bar, with a bar and text.  To prevent disk thrashing, the size of this pool is limited.  The "MaxMemoryMb" setting in WpfTextView.exe.config controls the maximum size of the in memory pool.  All loaded files share this common pool.  If the pool is full, background loading is paused until more space becomes available when a file is closed.
 
 
-Typical compression ratios for text are around 80% (see [Compression Statistics](https://github.com/owen-griffiths/Experiments/wiki/Performance-Comparison-of-Compression-Options), so the pool can typically store files around 5X its size.  
+Typical compression ratios for text are around 80% (see [Compression Statistics](https://github.com/owen-griffiths/Experiments/wiki/Performance-Comparison-of-Compression-Options)), so the pool can typically store files around 5X its size.  
 
 ### Multi-core usage
 .Net 4.0 Parellel tasks are used extensively to maximum performance on multi core systems.  Specifically, the recompression of chunks during loading is done in parallel.  Also, searching is done in parallel on a chunk basis.  NB Find results are synchonized and still appear in order.
