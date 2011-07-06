@@ -14,7 +14,7 @@ This is a very simple program.  It only views text files - you cannot perform an
 Using windows explorer, you can drag and drop text, .BZ2 and .ZIP files to view.  Each new file opens in a separate tab (ZIPs open with a tab for each contained file).  There are a few commands available:
 
 * Ctrl-W : Close the current file
-* Ctrl-F : Toggle the find utility
+* Ctrl-F : Toggles the find utility
 * Ctrl-N : Toggles display of line numbers
 
 
