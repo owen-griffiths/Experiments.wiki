@@ -12,7 +12,7 @@ Given such a tree, counting matches for a pattern is the simpler part of the pro
 
 The current tree node has a set of children, each with a corresponding letter (all children have a unique letter).  Thus, we find all children whose letter is in the set of possible next letters.  We then recursively count matches for the remaining pattern on the child node.  The recursion terminates when the pattern is empty, which implies a match if the current node is a valid word.
 
-The problem is actually more restricted than I have solved here.  All dictionary words will be of equal length, thus only leaves in the tree will correspond to valid words.  I could drop the isWord field from the tree node (leaves can be detected by an empty children list).
+NB: The problem is actually more restricted than I have solved here.  All dictionary words will be of equal length, thus only leaves in the tree will correspond to valid words.  I could drop the isWord field from the tree node (leaves can be detected by an empty children list).
 
 
 
