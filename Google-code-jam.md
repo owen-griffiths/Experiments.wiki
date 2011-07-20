@@ -2,7 +2,7 @@ As facebook's PuzzleBot has been down since I found out about it (and don't know
 
 However, previous problems are available, and their judging robot seems to be working.  I put my first problem in today (20 July 2011), and it was fine.  I started with the 2009 qualification round.  These are a pretty easy standard, but later round certainly ratchet up the difficultly factor.
 
-Below is my solution to [Problem A. Alien Language](http://code.google.com/codejam/contest/dashboard?c=90101#s=p0).  It has a similar thread to [[Breathalyzer]], so to make it more interesting I used F#.  The solution sets up a dictionary tree, as depected in Brethalyzer Figure 2.  
+Below is my solution to [Problem A. Alien Language](http://code.google.com/codejam/contest/dashboard?c=90101#s=p0).  It has a similar thread to [[Breathalyzer]], so to make it more interesting I used F#.  The solution sets up a dictionary tree, as depicted in Brethalyzer Figure 2.  
 
 Given such a tree, counting matches for a pattern is the simpler part of the problem - just 10 lines of code in CountOptions and TryOptions.  Our search state is:
 
