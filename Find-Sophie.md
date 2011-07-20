@@ -30,11 +30,11 @@ If we have already popped off a path with the same terminus, and visiting all th
 This also works together with the above penalty function.  Consider these 2 paths:  
 
 
-* \( Path_a \) = A - B - C - D (Cost 12 Length 21 Prob Left 0.3)  
-* \( Path_b \) = A - C - D (Cost 10 Length 20 Prob Left 0.5)  
+ \( Path_a \) = A - B - C - D (Cost 12 Length 40 Prob Left 0.3)  
+ \( Path_b \) = A - C - D (Cost 10 Length 30 Prob Left 0.5)  
 
-* \( PenaltyCost_a \) = 12 + 21 * 0.3 = 19  
-* \( PenaltyCost_b \) = 10 + 20 * 0.5 = 20  
+ \( Penalty_a \) = 12 + 40 * 0.3 = 24  
+ \( Penalty_b \) = 10 + 30 * 0.5 = 25
 
 
 With the penalty applied, \( Path_a \) will be popped off first, and \( Path_b \) can be ignored when it is popped.
