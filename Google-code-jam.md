@@ -1,6 +1,6 @@
 As facebook's PuzzleBot has been down since I found out about it (and don't know when it will be back), I've started looking at some of the problems on Google Code Jam.  Too late to enter 2011 - I'll have to keep an eye out around May next year to see if there is a 2012 one!
 
-However, previous problems are available, and their judging robot seems to be working.  I put my first problem in today (20 July 2011), and it was fine.  I started with the 2009 qualification round.  These are a pretty easy standard, but later round certainly ratchet up the difficultly factor.
+However, previous problems are available, and their judging robot seems to be working.  I put my first problem in today (20 July 2011), and it was fine.  I started with the 2009 qualification round.  These are a pretty easy standard, but later rounds certainly ratchet up the difficulty.
 
 Below is my solution to [Problem A. Alien Language](http://code.google.com/codejam/contest/dashboard?c=90101#s=p0).  It has a similar thread to [[Breathalyzer]], so to make it more interesting I used F#.  The solution sets up a dictionary tree, as depicted in Brethalyzer Figure 2.  
 
