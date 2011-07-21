@@ -1,4 +1,4 @@
-Next problem I solved is [Probelm B : Watersheds](http://code.google.com/codejam/contest/dashboard?c=90101#s=p1).  This is basically a simple flood-fill algorithm (although water only flows to 1 neighbour, instead of all of them).  The only issues to focus on are:
+Next problem I solved is [Problem B : Watersheds](http://code.google.com/codejam/contest/dashboard?c=90101#s=p1).  This is basically a simple flood-fill algorithm (although water only flows to 1 neighbour, instead of all of them).  The only issues to focus on are:
 
 * Labels have to be assigned in a row first, then left to right order within rows.  Thus, just need to make sure the floods are seeded in this same order.
 * Finding the next cell needs to be done in a particular order to break ties.
