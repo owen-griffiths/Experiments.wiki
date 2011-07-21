@@ -5,7 +5,5 @@ However, previous problems are available, and their judging robot seems to be wo
 2009 Qualification 
 
 * [[Alien Language]]
-
 * [[Watersheds]]
 
-... to be continued
