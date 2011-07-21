@@ -1,6 +1,6 @@
 Next problem I solved is [Probelm B : Watersheds](http://code.google.com/codejam/contest/dashboard?c=90101#s=p1).  This is basically a simple flood-fill algorithm (although water only flows to 1 neighbour, instead of all of them).  The only issues to focus on are:
 
-* Seeding the flood in the correct order.  Labels have to be assigned in a row first, then left to right order within rows.  Thus, just need to make sure the floods are seeded in this order.
+* Labels have to be assigned in a row first, then left to right order within rows.  Thus, just need to make sure the floods are seeded in this same order.
 * Finding the next cell needs to be done in a particular order to break ties.
 
 This is the first time I've used mutable in F#.  It certainly makes some things less awkward, however I'm not convinced there is much benefit to F# if used with imperative constructs like mutable.  If you're not pure functional, why not just go for C# / Java?
