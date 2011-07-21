@@ -2,7 +2,7 @@ As facebook's PuzzleBot has been down since I found out about it (and don't know
 
 However, previous problems are available, and their judging robot seems to be working.  I put my first problem in today (20 July 2011), and it was fine.  I started with the 2009 qualification round.  These are a pretty easy standard, but later rounds certainly ratchet up the difficulty.
 
-2009 Qualification 
+## 2009 Qualification 
 
 * [[Alien Language]]
 * [[Watersheds]]
