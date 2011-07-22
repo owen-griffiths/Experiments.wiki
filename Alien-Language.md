@@ -1,4 +1,4 @@
-Below is my solution to [Problem A. Alien Language](http://code.google.com/codejam/contest/dashboard?c=90101#s=p0).  It has a similar thread to [[Breathalyzer]], so to make it more interesting I used F#.  The solution sets up a dictionary tree, as depicted in Brethalyzer Figure 2.  
+Below is my solution to [Problem A. Alien Language](http://code.google.com/codejam/contest/dashboard?c=90101#s=p0).  It has a similar theme to [[Breathalyzer]], so to make it more interesting I used F#.  The solution sets up a dictionary tree, as depicted in Breathalyzer Figure 2.  
 
 Given such a tree, counting matches for a pattern is the simpler part of the problem - just 10 lines of code in CountOptions and TryOptions.  Our search state is:
 
