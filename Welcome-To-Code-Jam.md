@@ -1,3 +1,16 @@
+I thought this was the hardest problem when I first saw it, but it turned out pretty simple.  The key is decomposing the problem by:
+
+* Finding next occurence the next letter in the message
+* Recurse into 2 child states:
+    + How many matches are there later in the string with remaining message (comsume next letter in message)
+    + How many matches are there later in the string with whole message (i.e. don't comsume next letter in message)
+* The degenerates cases are:
+    + All letters in msg have been found -> 1 match
+    + All letters in input have been checked, and not all letter in msg matched -> 0 matches
+
+Although the input strings can have an enormous number of matches, the search state is captured by 2 integers (offset into source test, offset into message).  There can be only (500 * 19) possible values for this function, so a simple 3d array cache of already calculated values enables the large size problems to be solved in minimal time.
+
+
 	open System.IO
 	open System
 
