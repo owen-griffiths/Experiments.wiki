@@ -16,6 +16,8 @@ I use this page to log various investigations and coding I do that may be intere
 
 # Tips
 
+[[Performance : C# vs F# vs OCaml]]
+
 [[Overflow Bucket Queue]]
 
 [[Performance Comparison of Compression Options]]
@@ -23,4 +25,3 @@ I use this page to log various investigations and coding I do that may be intere
 [[Multi threaded Performance and Garbage Collection]]
 
 [[Table Lookup - Relative Performance]]
-
