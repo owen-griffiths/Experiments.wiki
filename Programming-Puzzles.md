@@ -19,6 +19,9 @@ However, previous problems are available, and their judging robot seems to be wo
 * [[Watersheds]]
 * [[Welcome To Code Jam]]
 
+### 2011 Round 1
+* [[FreeCell Stats]]
+
 ## Miscelanous
 
 [[12 Balls]]
