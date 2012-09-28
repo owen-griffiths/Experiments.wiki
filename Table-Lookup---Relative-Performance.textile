@@ -17,3 +17,7 @@ I used 2 input sets, to evaluate the impact of table size.  One data set has 5,3
 As expected, using a direct array lookup is way the fastest.  I was surprised at the difference between array index for the different set sizes.  In theory, the lookup speed should not depend on input size, but in reality the time goes up by a factor of 3 (presumably due to less cache hits).
 
 I was impressed by the minimal overhead of hashing, especially integer based.  This is a much less restrictive method of lookup, and unless you are doing millions of lookups per second, shouldn't be a hot spot at all.
+
+The binary search time make sense, about tripling.  This is more than expected from taking the log of input size, but in line with the higher cost of directly accessing larger array (i.e. even if the number of chops was constant, randomly reading from the larger array took 3x time).
+
+Hashing with the integer key was also 3x, in line with direct accessing.  The string hashing had the most pronounced slow down, especially given the cost of hashing would be constant of the data set size (the strings were the same length in both sets).  Presumably the non-perfect hashing was causing more collisions, with whatever overhead they entail.
