@@ -20,6 +20,7 @@ For each test case, output one line containing "Case #x: y", where x is the case
 ***
 
 **My Solution**
+
 There is a bit of wrapper code to comply with input/output requirements, but the heart of the solution is just a few lines of code:
 
             var tokens = rd.ReadLine().Split(' ');
