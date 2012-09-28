@@ -21,8 +21,8 @@ For each test case, output one line containing "Case #x: y", where x is the case
 
 **My Solution**
 
-There is a bit of wrapper code to comply with input/output requirements, but the heart of the solution is just a few lines of code.  As the total number of games we have played is unbounded, apart from limit cases (where we have won all or none of the game today), and overall winning percentage is possible.  For example, if we won every game today, we could still have an overall of 1%.
-Thus, we just have to check if pd is a valid integer percentage for up to N games.  For example, for a 5% win rate, we must have played at least 20 games.  
+There is a bit of wrapper code to comply with input/output requirements, but the heart of the solution is just a few lines of code.  The total number of games we have played is unbounded.  Thus, apart from limit cases (where we have won all or none of the game today), any overall winning percentage is possible.  For example, if we won every game today, we could still have an overall of 1%.
+Thus, we just have to check if pd is a valid integer percentage for up to N games.  For example, for a 5% win rate, we must have played at least 20 games.  The minimum number of games to get an integer percentage is 100 / GCD(100, pd).
 
 `
 
