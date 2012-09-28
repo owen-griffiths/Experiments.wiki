@@ -25,7 +25,6 @@ There is a bit of wrapper code to comply with input/output requirements, but the
 Thus, we just have to check if pd is a valid integer percentage for up to N games.  For example, for a 5% win rate, we must have played at least 20 games.  The minimum number of games to get an integer percentage is 100 / GCD(100, pd).
 
 `
-
             var tokens = rd.ReadLine().Split(' ');
 
             long n = long.Parse(tokens[0]);
@@ -45,5 +44,4 @@ Thus, we just have to check if pd is a valid integer percentage for up to N game
 
 
             return "Possible";
-
 `
