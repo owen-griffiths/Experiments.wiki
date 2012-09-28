@@ -1,6 +1,6 @@
 From [Jam 1A 2011](http://code.google.com/codejam/contest/1145485/dashboard)
 
-** Problem **
+**Problem**
 
 I played D (D > 0) games of FreeCell today. Each game of FreeCell ends in one of two ways -- I either win, or I lose. I've been playing for many years, and have so far played G games in total (obviously, G ≥ D).
 
@@ -12,11 +12,14 @@ Input
 
 The first line of the input gives the number of test cases, T. T lines follow. Each line contains 3 integers -- N, PD and PG.
 
-** Output **
+**Output**
 
 For each test case, output one line containing "Case #x: y", where x is the case number (starting from 1) and y is either "Possible" or "Broken".
 
-**Solution**
+
+***
+
+**My Solution**
 There is a bit of wrapper code to comply with input/output requirements, but the heart of the solution is just a few lines of code:
 
             var tokens = rd.ReadLine().Split(' ');
