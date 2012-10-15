@@ -76,7 +76,14 @@ This strategy divided the b bars into b<sup>1/s</sup> sections, each of size b<s
 
 ## Second Try
 
+Another way to tackle this is to work backwards.  Instead of determining the number of weighs for a given number of bars, determine the maximum bars you can resolve with a given number of weighs.  The number of weighs is <= the total number of bars (as repeating a weigh with the same number of bars would tell you nothing).  It similarly breaks down into 2 smaller recursively calls, based on whether the scale holds or not.  However, there is no loop inside the MaxCanResolve function, thus the overall complexity is O(bs).
+
+My implementation below actually uses a map instead of an array to remember computed values.  Thus the complexity is O(N log N), where N = (number of weighs required) * (number of scales).
+
+This returned the same answer as the above solution for all my test cases, but was must faster.
+
 ** F# code **
+
 	type MinWeighsCalculator(numScales : int, numBars : int) = 
 		let mutable cache = Map.empty
 
