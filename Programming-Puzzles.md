@@ -24,4 +24,5 @@ However, previous problems are available, and their judging robot seems to be wo
 
 ## Miscelanous
 
-[[12 Balls]]
+* [[12 Balls]]
+* [[Mining Platinum]]
