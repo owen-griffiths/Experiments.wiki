@@ -15,10 +15,28 @@ You want to write a quick program to calculate this worst case value. Being a pr
 ## Problem:
 Write a console application that takes two command line parameters: B, the numbers of platinum bars available to you and S, the number of scales you have. The program should return f(B,S), the minimum number of times you will have to use the crane to move bars onto the scales in the worst case.
 
-## Solution:
+## First Try
 
-	open System
-	open System.Diagnostics
+My first solution was a recursive divide and conquer, with memorization.  The running complexity is O(b<sup>2</sup>s).  I put a couple of short-cuts in, which significantly reduced running time (though without obvious improvements to the O complexity).
+
+**Early Termination**
+
+In the MinWeighsLinear function, the loop terminates if the estimate ever goes up.  This is because we are finding the minimum of a function which is in turn the maximum 2 monotonic functions, on increasing the other decreasing.  If the scale holds, the more you put on, the more you will learn.  Thus, this side decreases as the initial weigh increases.  Conversely, if the scale breaks, the more you had on, the less you learn.
+The overall function, is then "V" shaped, and once the value starts increasing, it can never go down again.  Thus, you have already found the overall minimum.
+
+**Lower Bound for 1<sup>st</sup> Weigh**
+
+The code which calls MinWeighsLinear determines a lower bound for the optimal number of bars to try in the first weighing.  This is calculated by recursively dividing the "b" sized search space into equal pieces, with s levels of recursion.  This corresponds to using your scales to do s linear scans of increasingly granular regions of the search space, as shown below.  The first scale is used to determine which big region the answer is in.  Given a big region, the second scale is determines which small region the answer is in, etc.
+
+		|               |               |
+
+		|       |       |       |       |
+
+		|   |   |   |   |   |   |   |   |
+
+This strategy divided the b bars into b<sup>1/s</sup> sections, each of size b<sup>(s-1)/s</sup>.  Ideally the sections would be larger at the beginning (i.e. if the scale breaks the first time, you more weighs up your sleeve to search inside the first section).  Thus, this value is a lower bound for the true optimal value.  NB if the number scales become high enough, this formula can say to put more than 50% on first, which is never optimal (you can't beat a binary search no matter how many scales you have, so the first weigh should never have more than b/2 bars).
+
+**F# code**
 
 	let rec MinWeighsCache (cache : int [,]) (b : int) (s : int) =
 		if (s = 1) || (b <= 2) then
@@ -55,6 +73,10 @@ Write a console application that takes two command line parameters: B, the numbe
 		let result = MinWeighsCache cache b s
 		result
 
+
+## Second Try
+
+** F# code **
 	type MinWeighsCalculator(numScales : int, numBars : int) = 
 		let mutable cache = Map.empty
 
@@ -95,38 +117,3 @@ Write a console application that takes two command line parameters: B, the numbe
 					FindEnoughWeighs (numWeighs + 1)
 
 			FindEnoughWeighs 1
-
-
-	let Try b s = 
-		let t = Stopwatch.StartNew()
-		let result = MinWeighs b s 
-		let takenMs = t.ElapsedMilliseconds
-
-		printfn "Result1 = %d; B = %d; S = %d; Time = %d [ms]" result b s takenMs
-		t.Restart()
-		let calc = MinWeighsCalculator(s, b)
-		let result2 = calc.MinWeighs
-		printfn "Result2 = %d; Time = %d [ms]\n" result2 t.ElapsedMilliseconds
-
-
-	Try 119 5
-	Try 120 5
-	Try 126 6
-	Try 127 6
-	Try 127 7
-	Try 128 7
-
-	Try 15 4
-	Try 16 4
-	Try 100 3
-	Try 10 1
-	Try 50 3
-	Try 25 2
-	Try 1000 3
-	Try 1000 10
-	Try 1000 100
-	Try 10000 2
-	Try 10000 10
-
-## Analysis
-
