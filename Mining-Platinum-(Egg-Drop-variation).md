@@ -82,7 +82,7 @@ My implementation below actually uses a map instead of an array to remember comp
 
 This returned the same answer as the above solution for all my test cases, but was must faster.
 
-** F# code **
+**F# code**
 
 	type MinWeighsCalculator(numScales : int, numBars : int) = 
 		let mutable cache = Map.empty
