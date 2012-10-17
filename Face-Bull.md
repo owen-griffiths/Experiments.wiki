@@ -10,6 +10,8 @@ These chemical compounds are similar, any one compound can be used in a chemical
 
 ## Solution
 
+[Source Code](https://github.com/owen-griffiths/Experiments/tree/master/FaceBull)
+
 The problem is to find the cheapest set of machines that produces a fully connected graph of all compounds (i.e. if we do a [Floyd Warshall](http://en.wikipedia.org/wiki/Floyd%E2%80%93Warshall_algorithm), all elements in the matrix should be < infinity.
 
 **General search progression**
