@@ -14,6 +14,8 @@ I use this page to log various investigations and coding I do that may be intere
 
 [[Rosetta Code]]
 
+[[Floyd Warshall]]
+
 # Tips
 
 [[Performance : C# vs F# vs OCaml]]
